@@ -103,21 +103,27 @@ pub fn validate(environment: &TestEnvironment, target: Option<String>) {
     assert!(base_path.join("nested").exists());
 
     assert!(base_path.join("nested").join("doublenested").exists());
-    assert!(base_path
-        .join("nested")
-        .join("doublenested")
-        .join("emptiest")
-        .exists());
-    assert!(base_path
-        .join("nested")
-        .join("doublenested")
-        .join("seconddoublenested.txt")
-        .exists());
-    assert!(base_path
-        .join("nested")
-        .join("doublenested")
-        .join("test3.txt")
-        .exists());
+    assert!(
+        base_path
+            .join("nested")
+            .join("doublenested")
+            .join("emptiest")
+            .exists()
+    );
+    assert!(
+        base_path
+            .join("nested")
+            .join("doublenested")
+            .join("seconddoublenested.txt")
+            .exists()
+    );
+    assert!(
+        base_path
+            .join("nested")
+            .join("doublenested")
+            .join("test3.txt")
+            .exists()
+    );
 
     assert!(base_path.join("nested").join("emptier").exists());
     assert!(base_path.join("nested").join("secondnested.txt").exists());

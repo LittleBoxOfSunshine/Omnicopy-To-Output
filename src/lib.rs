@@ -96,7 +96,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use fs_extra::{copy_items, dir::CopyOptions};
 use project_root::get_project_root;
 
@@ -126,7 +126,7 @@ pub fn copy_to_output_for_profile(path: &str, profile: &str) -> Result<()> {
     // However, since the path follows predictable rules https://doc.rust-lang.org/cargo/guide/build-cache.html
     // we can just check our parent path for the pattern {target|env:CARGO_TARGET_DIR}/{triple}/{profile}.
     // If it is present, we know CompileKind::Target was used, otherwise CompileKind::Host was used.
-    let triple = build_target::target_triple()?;
+    let triple = build_target::target_triple();
     let compile_kind_is_target = env::var("OUT_DIR")
         .expect(
             "env `OUT_DIR` not set by cargo. Are you running this function inside a build script?",
