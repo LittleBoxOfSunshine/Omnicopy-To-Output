@@ -24,10 +24,8 @@
 //!   ```no_run
 //!   use omnicopy_to_output::copy_to_output;
 //!
-//!   fn main() {
-//!       // Copy everything recursively from the res folder and place into output.
-//!       copy_to_output("res").expect("Could not copy");
-//!   }
+//!   // Copy everything recursively from the res folder and place into output.
+//!   copy_to_output("res").expect("Could not copy");
 //!   ```
 //!
 //! - Use in `build.rs` with custom target (e.g. if your have different shared libraries for debug).
@@ -38,12 +36,9 @@
 //!   ```no_run
 //!   use omnicopy_to_output::copy_to_output_for_profile;
 //!
-//!   fn main() {
-//!       // Manually specify the profile (i.e. env:PROFILE)
-//!       copy_to_output_for_profile("res/foo.dll", "release").expect("Could not copy");
-//!       copy_to_output_for_profile("res/food.dll", "debug").expect("Could not copy");
-//!       
-//!   }
+//!   // Manually specify the profile (i.e. env:PROFILE)
+//!   copy_to_output_for_profile("res/foo.dll", "release").expect("Could not copy");
+//!   copy_to_output_for_profile("res/food.dll", "debug").expect("Could not copy");
 //!   ```
 //!
 //! - Invalidate Cache for external resources
@@ -57,11 +52,10 @@
 //!   ```no_run
 //!   use omnicopy_to_output::{copy_to_output, cargo_rerun_if_changed};
 //!
-//!   fn main() {
-//!       let path_to_large_resources = "/path/to/large/resources";
-//!       cargo_rerun_if_changed(path_to_large_resources);
-//!       copy_to_output(path_to_large_resources).expect("Could not copy");
-//!   }
+//!   let path_to_large_resources = "/path/to/large/resources";
+//!   cargo_rerun_if_changed(path_to_large_resources);
+//!   copy_to_output(path_to_large_resources).expect("Could not copy");
+//!   ```
 //!
 //! # Scenario Coverage
 //!
@@ -86,24 +80,25 @@
 //! To locate the target directory, we must know the project root and the target.
 //!
 //! 1. Determine if the output directory was overridden with `env:CARGO_TARGET_DIR`
-//!     - If yes, use that path directly
-//!     - If not, the path will default to `{workspace_root}/target` which we determine using [project_root](https://docs.rs/project-root/latest/project_root/).
+//!    - If yes, use that path directly
+//!    - If not, the path will default to `{workspace_root}/target` which we determine using [project_root](https://docs.rs/project-root/latest/project_root/).
 //! 2. Determine which [`CompileKind`](https://docs.rs/cargo/latest/cargo/core/compiler/enum.CompileKind.html) is used. Cargo doesn't expose this directly.
-//!     This crate is intended to be used in build scripts. Cargo provides `env:OUT_DIR` for build scripts. This isn't where we want to place these assets,
-//!     but it does allow us to infer the `CompileKind`. If the triple + profile (`{target}/{profile}`) appears in the path, then `CompileKind::Target` was used.
-//!     Otherwise, `CompileKind::Host` was used. Profile comes from `env:Profile` and target from [build_target::target_triple](https://docs.rs/build-target/latest/build_target/fn.target_triple.html).
-//!     - For `CompileKind::Host` we concatenate `/{profile}`
-//!     - For `CompileKind::Target` we concatenate `/{target}/{profile}`
-//!
+//!    This crate is intended to be used in build scripts. Cargo provides `env:OUT_DIR` for build scripts. This isn't where we want to place these assets,
+//!    but it does allow us to infer the `CompileKind`. If the triple + profile (`{target}/{profile}`) appears in the path, then `CompileKind::Target` was used.
+//!    Otherwise, `CompileKind::Host` was used. Profile comes from `env:Profile` and target from [build_target::target_triple](https://docs.rs/build-target/latest/build_target/fn.target_triple.html).
+//!    - For `CompileKind::Host` we concatenate `/{profile}`
+//!    - For `CompileKind::Target` we concatenate `/{target}/{profile}`
 
 extern crate core;
 
+use std::{
+    env,
+    path::{Path, PathBuf},
+};
+
 use anyhow::{anyhow, Result};
-use fs_extra::copy_items;
-use fs_extra::dir::CopyOptions;
+use fs_extra::{copy_items, dir::CopyOptions};
 use project_root::get_project_root;
-use std::env;
-use std::path::{Path, PathBuf};
 
 /// Copies files to output recursively
 pub fn copy_to_output(path: &str) -> Result<()> {

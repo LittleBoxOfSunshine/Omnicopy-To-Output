@@ -1,8 +1,10 @@
-use fs_extra::copy_items;
-use fs_extra::dir::CopyOptions;
-use std::fs;
-use std::path::{Path, PathBuf};
-use std::process::{Command, Output};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+    process::{Command, Output},
+};
+
+use fs_extra::{copy_items, dir::CopyOptions};
 use tempfile::TempDir;
 
 pub struct TestEnvironment {
@@ -32,7 +34,7 @@ pub fn fake_workspace_in_tempdir(custom_out_dir: bool) -> TestEnvironment {
     options.overwrite = true;
     options.copy_inside = true;
 
-    copy_items(&[Path::new("./")], &dir.path(), &options).expect("Failed to copy");
+    copy_items(&[Path::new("./")], dir.path(), &options).expect("Failed to copy");
 
     let path = dir.path().join("tests").join("fake_workspace");
 

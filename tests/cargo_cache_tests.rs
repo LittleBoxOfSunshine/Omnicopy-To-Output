@@ -1,11 +1,8 @@
+use std::{fs, fs::OpenOptions, io::Write, path::PathBuf, time::SystemTime};
+
 use crate::common::{
     build_environment, fake_crate_in_tempdir, get_target_path, validate, TestEnvironment,
 };
-use std::fs;
-use std::fs::OpenOptions;
-use std::io::Write;
-use std::path::PathBuf;
-use std::time::SystemTime;
 
 pub mod common;
 
@@ -41,11 +38,7 @@ fn create_and_build() -> TestEnvironment {
 }
 
 fn edit_file(path: &PathBuf) {
-    let mut file = OpenOptions::new()
-        .write(true)
-        .append(true)
-        .open(path)
-        .unwrap();
+    let mut file = OpenOptions::new().append(true).open(path).unwrap();
 
     file.write_all("This causes cache invalidation".as_ref())
         .unwrap();
