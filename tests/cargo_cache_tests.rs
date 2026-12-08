@@ -1,11 +1,8 @@
+use std::{fs, fs::OpenOptions, io::Write, path::PathBuf, time::SystemTime};
+
 use crate::common::{
     build_environment, fake_crate_in_tempdir, get_target_path, validate, TestEnvironment,
 };
-use std::fs;
-use std::fs::OpenOptions;
-use std::io::Write;
-use std::path::PathBuf;
-use std::time::SystemTime;
 
 pub mod common;
 

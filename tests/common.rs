@@ -1,8 +1,10 @@
-use fs_extra::copy_items;
-use fs_extra::dir::CopyOptions;
-use std::fs;
-use std::path::{Path, PathBuf};
-use std::process::{Command, Output};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+    process::{Command, Output},
+};
+
+use fs_extra::{copy_items, dir::CopyOptions};
 use tempfile::TempDir;
 
 pub struct TestEnvironment {

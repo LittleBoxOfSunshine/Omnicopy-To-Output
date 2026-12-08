@@ -94,16 +94,17 @@
 //!     Otherwise, `CompileKind::Host` was used. Profile comes from `env:Profile` and target from [build_target::target_triple](https://docs.rs/build-target/latest/build_target/fn.target_triple.html).
 //!     - For `CompileKind::Host` we concatenate `/{profile}`
 //!     - For `CompileKind::Target` we concatenate `/{target}/{profile}`
-//!
 
 extern crate core;
 
+use std::{
+    env,
+    path::{Path, PathBuf},
+};
+
 use anyhow::{anyhow, Result};
-use fs_extra::copy_items;
-use fs_extra::dir::CopyOptions;
+use fs_extra::{copy_items, dir::CopyOptions};
 use project_root::get_project_root;
-use std::env;
-use std::path::{Path, PathBuf};
 
 /// Copies files to output recursively
 pub fn copy_to_output(path: &str) -> Result<()> {
