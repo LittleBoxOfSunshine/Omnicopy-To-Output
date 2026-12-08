@@ -34,7 +34,7 @@ pub fn fake_workspace_in_tempdir(custom_out_dir: bool) -> TestEnvironment {
     options.overwrite = true;
     options.copy_inside = true;
 
-    copy_items(&[Path::new("./")], &dir.path(), &options).expect("Failed to copy");
+    copy_items(&[Path::new("./")], dir.path(), &options).expect("Failed to copy");
 
     let path = dir.path().join("tests").join("fake_workspace");
 

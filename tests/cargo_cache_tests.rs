@@ -38,11 +38,7 @@ fn create_and_build() -> TestEnvironment {
 }
 
 fn edit_file(path: &PathBuf) {
-    let mut file = OpenOptions::new()
-        .write(true)
-        .append(true)
-        .open(path)
-        .unwrap();
+    let mut file = OpenOptions::new().append(true).open(path).unwrap();
 
     file.write_all("This causes cache invalidation".as_ref())
         .unwrap();
